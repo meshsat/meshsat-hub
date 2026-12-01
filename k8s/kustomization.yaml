@@ -38,7 +38,7 @@ resources:
 images:
   # --- the Hub itself (CI-built, private GHCR; pull secret registry-meshsat) ---
   - name: ghcr.io/meshsat/meshsat-hub
-    digest: sha256:eb5965be318313e86d3601c8b500a87233fd2f1890047e02db9208177e739bcc  # main b0f28d0a (2026-11-12)
+    digest: sha256:d1764a6ddac498fc586d08ebe4a305120247313905fb6f523fc0fe5b105ec39f  # main 70b03e6b (2026-12-01)
   # stunnel for the Reticulum leg, built by the package:stunnel CI job from k8s/stunnel/Dockerfile.
   - name: ghcr.io/meshsat/meshsat-hub-stunnel
     newTag: "3.21"
