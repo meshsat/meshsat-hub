@@ -103,7 +103,7 @@ onMounted(load)
   <div v-if="available && !isDefaultTenant" class="pt-4 border-t border-ms-border" data-testid="support-access">
     <h4 class="text-sm font-medium text-ms-text">Support access</h4>
     <p class="text-[11px] text-ms-muted mt-1 mb-3">
-      Lets MeshSat support open your workspace for a time you choose. You share the PIN with support out of band; it is stored hashed and never shown again. Every action they take is written to your audit log.
+      Lets MeshSat support open your workspace for a time you choose. You share the PIN with support out of band; it is stored hashed and never shown again. Your audit log shows when they open and close your workspace and every change they make; it does not list what they read while it is open.
     </p>
 
     <div v-if="grant?.active" class="text-[13px] space-y-1">

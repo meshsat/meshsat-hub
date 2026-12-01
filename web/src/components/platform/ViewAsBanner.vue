@@ -40,7 +40,7 @@ async function exit() {
         <span v-if="auth.viewAs.slug" class="ms-id text-ms-muted">{{ auth.viewAs.slug }}</span>
         <span class="text-ms-muted ms-num">expires in {{ remaining }}</span>
       </div>
-      <span class="text-ms-text2 basis-full sm:basis-auto sm:flex-1 min-w-0">Everything you do here is recorded in their audit log.</span>
+      <span class="text-ms-text2 basis-full sm:basis-auto sm:flex-1 min-w-0">Opening, closing and every change you make here are recorded in their audit log; what you read is not.</span>
       <button type="button" class="ms-btn ml-auto" :disabled="leaving" @click="exit">Exit</button>
     </div>
   </div>
