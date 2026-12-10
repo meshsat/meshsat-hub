@@ -16,7 +16,10 @@ import sys
 import urllib.parse
 
 HOST = "status.meshsat.net"
-EDGES = {"NO": "185.125.171.172", "CH": "185.44.82.32", "TX": "185.121.169.27"}
+# The page takes e-mail subscriptions, so since 11 Dec 2026 it is served from the two EU
+# edges only (MESHSAT-1948): txhou01vps01 (Houston) refuses the name before TLS and DNS
+# no longer points there. A TX leg here would fail every night by design.
+EDGES = {"NO": "185.125.171.172", "CH": "185.44.82.32"}
 COMPONENTS = ["hub-web", "hub-signin", "bridge-mqtt", "reticulum", "payments", "website", "docs",
               "installer", "edge-no", "edge-ch", "edge-tx", "monitoring"]
 results = []
@@ -38,7 +41,7 @@ def get(ip, path):
     return int(code or 0), {"Content-Type": ctype}, body
 
 
-print("=== 1. every edge serves the page on the wildcard ===")
+print("=== 1. both EU edges serve the page ===")
 for name, ip in EDGES.items():
     try:
         st, hd, body = get(ip, "/")
