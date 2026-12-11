@@ -8,12 +8,13 @@ FIRST SIGN-IN creating the tenant. This walks it against production and cleans
 up after itself.
 """
 import http.cookiejar, json, os, re, subprocess, sys, time, urllib.request, urllib.error, urllib.parse, uuid
+import hubdb
 
 AUTH = "https://auth.meshsat.net"
 HUB  = "https://hub.meshsat.net"
 FLOW = "meshsat-enrollment"
 CTX  = ["kubectl","--context","notrf01","-n","meshsat-hub"]
-DB   = ["kubectl","--context","notrf01","-n","meshsat-hub-db","exec","meshsat-hub-main-1","--",
+DB   = ["kubectl","--context","notrf01","-n","meshsat-hub-db","exec",hubdb.primary(),"--",
         "psql","-U","postgres","-d","meshsat_hub","-t","-A","-F|","-c"]
 # Per run, never committed: the probe account is created and deleted inside
 # this run, so nothing needs to know the value beforehand. Shape satisfies the

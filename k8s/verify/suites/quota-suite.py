@@ -11,8 +11,9 @@ Safe to run against production: the tenant is thrown away at the end, and no
 route rules exist anywhere in this deployment, so no MO can reach a real phone.
 """
 import base64, hashlib, json, secrets, subprocess, sys, time, urllib.request, urllib.error
+import hubdb
 
-DB = ["kubectl","--context","notrf01","-n","meshsat-hub-db","exec","meshsat-hub-main-1","--",
+DB = ["kubectl","--context","notrf01","-n","meshsat-hub-db","exec",hubdb.primary(),"--",
       "psql","-U","postgres","-d","meshsat_hub","-t","-A","-F|","-c"]
 API = "https://hub.meshsat.net"
 T   = "t-quota-probe"

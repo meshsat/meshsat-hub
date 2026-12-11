@@ -20,6 +20,7 @@ configMapGenerator:
     files:
       - suites/run.sh
       - suites/kubectl
+      - suites/hubdb.py
       - suites/deployed-is-pinned.sh
       - suites/capabilities-suite.py
       - suites/position-dedup-suite.py

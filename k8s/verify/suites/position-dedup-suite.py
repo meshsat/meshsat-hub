@@ -28,11 +28,12 @@ import json
 import subprocess
 import sys
 import time
+import hubdb
 
 CTX = ["--context", "notrf01"]
 NS = CTX + ["-n", "meshsat-hub"]
 DBNS = CTX + ["-n", "meshsat-hub-db"]
-DB = ["kubectl"] + DBNS + ["exec", "meshsat-hub-main-1", "--",
+DB = ["kubectl"] + DBNS + ["exec", hubdb.primary(), "--",
                            "psql", "-U", "postgres", "-d", "meshsat_hub", "-t", "-A", "-c"]
 T = "t-dup-probe"
 DEV_A = "dup-probe-a"

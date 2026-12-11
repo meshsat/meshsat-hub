@@ -27,9 +27,10 @@ import sys
 import time
 import urllib.error
 import urllib.request
+import hubdb
 
 NS = ["kubectl", "--context", "notrf01", "-n", "meshsat-hub"]
-DB = ["kubectl", "--context", "notrf01", "-n", "meshsat-hub-db", "exec", "meshsat-hub-main-1", "--",
+DB = ["kubectl", "--context", "notrf01", "-n", "meshsat-hub-db", "exec", hubdb.primary(), "--",
       "psql", "-U", "postgres", "-d", "meshsat_hub", "-t", "-A", "-c"]
 API = "https://hub.meshsat.net"
 RUNS = 5

@@ -23,8 +23,9 @@ import subprocess
 import sys
 import urllib.error
 import urllib.request
+import hubdb
 
-DB = ["kubectl", "--context", "notrf01", "-n", "meshsat-hub-db", "exec", "meshsat-hub-main-1", "--",
+DB = ["kubectl", "--context", "notrf01", "-n", "meshsat-hub-db", "exec", hubdb.primary(), "--",
       "psql", "-U", "postgres", "-d", "meshsat_hub", "-t", "-A", "-F|", "-c"]
 API = "https://hub.meshsat.net"
 T = "t-caps-probe"
